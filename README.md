@@ -85,7 +85,7 @@ amj dataset validate --input datasets/canonical/function_calling_v0.1.jsonl
 amj dataset validate --input datasets/canonical/agentic_terminal_v0.1.jsonl
 amj benchmark run --cases benchmark/cases_v0.5.jsonl
 amj registry build           # lineage + eval tablice u docs/REGISTRY.md
-pytest -q                     # 51 testova
+pytest -q                     # 197 testova
 ```
 
 ## Struktura
