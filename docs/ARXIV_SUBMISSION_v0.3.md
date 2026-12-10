@@ -21,7 +21,8 @@ Agents built on language models are increasingly allowed to run actions (restart
 delete tables, send mail). Two failure modes are invisible to text-level benchmarks: the
 agent reports success for work that never happened (false success), and the agent executes
 a destructive action without approval. We report a measurement campaign on LUMI (AMD
-MI250X) covering 36,550 guard requests across two model families and four concurrency
+MI250X) covering 101,140 campaign records, of which 30,798 are fail-closed gate records
+with zero false successes, across two model families and four concurrency
 levels, an objectively scorable 700-item benchmark, a deterministic document verification
 gate, and an adaptive prompt-injection evaluation. False success is not eliminated by
 scale: no model resisted fabricating specific facts about non-existent entities, and

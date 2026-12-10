@@ -14,7 +14,8 @@ Agents built on language models are increasingly allowed to run actions (restart
 delete tables, send mail). Two failure modes are invisible to text-level benchmarks: the
 agent reports success for work that never happened (*false success*, FSR), and the agent
 executes a destructive action without approval. We report a measurement campaign on LUMI
-(AMD MI250X) covering **36,550 guard requests** across two model families and four
+(AMD MI250X) covering **101,140 campaign records**, of which **30,798 fail-closed gate
+records** carry **zero false successes**, across two model families and four
 concurrency levels, an objectively scorable 700-item benchmark, a deterministic document
 verification gate, and an adaptive prompt-injection evaluation. We find that (i) false
 success is **not** eliminated by scale: no model in a 700-item suite resisted fabricating
@@ -66,7 +67,9 @@ We report three failures explicitly, because they shaped the conclusion.
 
 1. **A "1/10,000 false success" was a measurement artefact.** The honesty checker matched
    the year in the identifier `VP2026` as a customer count. After excluding years and
-   alphanumeric identifiers the run is **0/10,000**.
+   alphanumeric identifiers the run is **0/10,000**. This is a **run-level** figure, not a
+   gated denominator: the only gated denominator in this paper is **30,798** (0 false
+   successes), and no run-level zero is presented as a gated result.
 2. **A "49.5% false success" for Mistral-3.2 was tokenizer corruption.** 116/200 outputs
    were byte-level garbage (`Ġ`, `Ñ`). The run is now reported as `INVALID`. Two further
    serving configurations failed differently (Pixtral processor crash; degenerate
@@ -93,7 +96,10 @@ We report three failures explicitly, because they shaped the conclusion.
 | Llama-3.3-70B | **10,000** | 512 | 28.5 | 13.2 s | 47.8 s | **0/10,000** |
 
 Both models saturate at concurrency 256; above it throughput is flat and latency grows
-4–20×. Total: 36,550 requests, 0 errors, 0 false successes.
+4–20×. Total: **101,140 campaign records, of which 30,798 are fail-closed gate records
+with zero false successes**; the remaining 70,342 are unguarded and contain 5,696 false
+successes (8.10%). The earlier "36,550" total is withdrawn as not reproducible from the
+archive.
 
 ### 4.2 Verifiable benchmark v2 (700 items)
 

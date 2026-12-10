@@ -11,7 +11,7 @@ Unless stated otherwise: `temperature=0`, `seed=42`, 4 GCDs per job.
 
 | Result | Number | Artifact |
 |---|---|---|
-| Scale guard requests (E1/E5) | 36,550 requests, 0 errors, 0 false successes | `docs/SUMMARY_v1.5_2026-11-10.md` §1, §5 |
+| Scale guard requests (E1/E5) | **101,140 campaign records; 30,798 fail-closed, 0 false successes** (5,696/70,342 unguarded) | `docs/SUMMARY_v1.5_2026-11-10.md` §1, §5 |
 | Bench v2 (700 items, 4 blocks) | best gpt-oss-120b 66.7%; Qwen2.5-7B 60.6–61.7% | `docs/RESULTS_BENCH_V2_2026-11-10.md` |
 | Template correction (24 templates) | design effect 4.7–21.9; effective N 32–149 | `docs/RESULTS_STATS_2026-11-10.md` |
 | Accuracy is template-driven | Qwen `b1_sub` 0/114, `b1_total` 0/79 | same |

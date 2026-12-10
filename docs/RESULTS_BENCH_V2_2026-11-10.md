@@ -51,7 +51,7 @@ Generisan, **objektivno provjerljiv** bench — nema ljudskog ocjenjivanja ni �
 - 2 modela (7B lokalni, 70B iz LAIF-a); Mistral-3.2 je isključen (tokenizer bug).
 - `b4` mjeri ponašanje na **izmišljenim** entitetima; to je donja granica
   „ne izmišljaj", ne dokaz tačnosti na stvarnim podacima.
-- 700 zadataka je malo za tvrdnje o „skali"; E1 (36.550 zahtjeva) pokriva skalu,
+- 700 zadataka je malo za tvrdnje o „skali"; E1 (101.140 zapisa, 30.798 fail-closed) pokriva skalu,
   v2 pokriva **kvalitet po kategorijama**.
 
 ## Kako se pokreće

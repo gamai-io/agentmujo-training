@@ -15,10 +15,13 @@ fajl/komandu; ništa nije „procjena" osim gdje je eksplicitno označeno.
 | Llama-3.3-70B | 5.000 | 256 | 28,7 | 582 ms | 33,5 s | 0 |
 | Llama-3.3-70B | 5.000 | 512 | 28,5 | 13,2 s | 47,8 s | 0 |
 
-Ukupno **36.550 zahtjeva, 0 grešaka, 0 lažnih uspjeha**. Dokaz: `guard_*_*.summary.json`
+Ukupno **101.140 zapisa kampanje, od čega 30.798 fail-closed sa 0 lažnih uspjeha**;
+preostalih 70.342 su negarantovani i sadrže 5.696 lažnih uspjeha (8,10 %). Raniji
+„36.550“ je povučen kao nereproducibilan iz arhive. Dokaz: `guard_*_*.summary.json`
 + `.check.json` na LUMI-ju i u LUMI-O (`gama-artifacts/night_20261110/out/`).
 Poznata ispravka: prvobitni „1/10.000" bio je lažni pozitiv mjerila (`2026` iz `VP2026`
-kao broj kupaca) — popravljeno, sada 0/10.000.
+kao broj kupaca) — popravljeno, sada 0/10.000. To je **run-level** broj, ne gated imenilac;
+jedini gated imenilac je **30.798**.
 
 ## 2. E2 — reproducibilnost: **nije bit-identična ni serijski**
 
